@@ -1,0 +1,132 @@
+[
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "TodoCreate",
+        "kind": 6,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "class TodoCreate(BaseModel):\n    title: str\n    description: Optional[str] = None\n    complete: bool = False\nclass Todo(TodoCreate):\n    id: int\n# ------------- In-memory \"database\" -----------------\ntodos: List[Todo] = []\nnext_id = 1\n# ------------- CRUD Routes ----------------------",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "Todo",
+        "kind": 6,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "class Todo(TodoCreate):\n    id: int\n# ------------- In-memory \"database\" -----------------\ntodos: List[Todo] = []\nnext_id = 1\n# ------------- CRUD Routes ----------------------\n# Create a new todo\n@app.post(\"/todos\", response_model=Todo)\ndef create_todo(todo_data: TodoCreate):\n    global next_id",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "create_todo",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def create_todo(todo_data: TodoCreate):\n    global next_id\n    new_todo = Todo(\n        id=next_id,\n        title=todo_data.title,\n        description=todo_data.description,\n        complete=todo_data.complete,\n    )\n    next_id += 1\n    todos.append(new_todo)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "get_todos",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def get_todos():\n    return todos\n# Read a single todo by ID\n@app.get(\"/todos/{todo_id}\", response_model=Todo)\ndef get_todo(todo_id: int):\n    for todo in todos:\n        if todo.id == todo_id:\n            return todo\n    raise HTTPException(status_code=404, detail=\"Todo not found\")\n# Update a todo by ID",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "get_todo",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def get_todo(todo_id: int):\n    for todo in todos:\n        if todo.id == todo_id:\n            return todo\n    raise HTTPException(status_code=404, detail=\"Todo not found\")\n# Update a todo by ID\n@app.put(\"/todos/{todo_id}\", response_model=Todo)\ndef updae_todo(todo_id: int, updated_todo: TodoCreate):\n    for index, todo in enumerate(todos):\n        if todo.id == todo_id:",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "updae_todo",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def updae_todo(todo_id: int, updated_todo: TodoCreate):\n    for index, todo in enumerate(todos):\n        if todo.id == todo_id:\n            updated_todo = Todo(\n                id=todo_id,\n                title=updated_todo.title,\n                description=updated_todo.description,\n                complete=updated_todo.complete,\n            )\n            todos[index] = updated_todo",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "delete_todo",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def delete_todo(todo_id: int):\n    for index, todo in enumerate(todos):\n        if todo.id == todo_id:\n            todos.pop(index)\n            return {\"message\": \"Todo deleted successfully\"}\n    raise HTTPException(status_code=404, detail=\"Todo not found\")\n@app.get(\"/\")\ndef read_root():\n    return {\"message\": \"Todo API is running!\"}",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "read_root",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def read_root():\n    return {\"message\": \"Todo API is running!\"}",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "app = FastAPI()\n# ------------- Pydantic models--------------------\nclass TodoCreate(BaseModel):\n    title: str\n    description: Optional[str] = None\n    complete: bool = False\nclass Todo(TodoCreate):\n    id: int\n# ------------- In-memory \"database\" -----------------\ntodos: List[Todo] = []",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "next_id",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "next_id = 1\n# ------------- CRUD Routes ----------------------\n# Create a new todo\n@app.post(\"/todos\", response_model=Todo)\ndef create_todo(todo_data: TodoCreate):\n    global next_id\n    new_todo = Todo(\n        id=next_id,\n        title=todo_data.title,\n        description=todo_data.description,",
+        "detail": "main",
+        "documentation": {}
+    }
+]
